@@ -52,13 +52,13 @@ export function EntityForm({ fields, values, errors, errorMessage, successMessag
             </div>
           ) : (
             <div key={name} data-field={name} className={cn('min-w-0', !half && '@xl/form:col-span-2')}>
-            <FormField id={name} label={label} hint={hint} error={errors[name]}>
-              {type === 'textarea' ? (
-                <Textarea id={name} value={String(values[name] ?? '')} onChange={(e) => onChange(name, e.target.value)} />
-              ) : (
-                <Input id={name} type={type} inputMode={type === 'number' ? 'numeric' : undefined} value={String(values[name] ?? '')} onChange={(e) => onChange(name, e.target.value)} />
-              )}
-            </FormField>
+              <FormField id={name} label={label} hint={hint} error={errors[name]}>
+                {type === 'textarea' ? (
+                  <Textarea id={name} value={String(values[name] ?? '')} onChange={(e) => onChange(name, e.target.value)} />
+                ) : (
+                  <Input id={name} type={type} inputMode={type === 'number' ? 'numeric' : undefined} value={String(values[name] ?? '')} onChange={(e) => onChange(name, e.target.value)} />
+                )}
+              </FormField>
             </div>
           ),
         )}

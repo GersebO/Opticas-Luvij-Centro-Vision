@@ -19,5 +19,7 @@ Documentos de entrada: prompt del usuario ("promociones y sucursal se ven pegada
 ## Cambios
 Solo front: `ui/templates/centered-layout`, `ui/organisms/entity-form`, `ui/organisms/stats-summary`, functional de las 4 pantallas. Sin API, BD ni landing.
 
+Detalles agregados al revisar capturas: separación del logo en `app-shell`, fechas del resumen en DD-MM-AAAA, columnas "WhatsApp" y "Detalles", y `app/public/.gitkeep` (sin esa carpeta Storybook no compila en una copia limpia).
+
 ## Publicación (autorizada con el plan)
 `yarn build` en `app/` y `pm2 restart luvij-front`.

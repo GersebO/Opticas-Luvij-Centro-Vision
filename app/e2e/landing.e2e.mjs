@@ -70,20 +70,22 @@ await page.waitForTimeout(800); ok('foto carga', await page.evaluate(() => [...d
 // API caída: copia guardada
 await page.route(API + '/api/**', r => r.abort()); await page.reload(); await page.getByText('Mostrando una copia del catálogo').waitFor(); ok('copia local si la API falla', await page.getByText('$27.990').first().isVisible())
 await page.unroute(API + '/api/**')
+// En el panel el contenido se desplaza dentro de <main>: el documento no crece si algo se desborda
+const mainOverflow = () => page.locator('main:visible').evaluate((el) => el.scrollWidth - el.clientWidth)
 // LUV-002: las pantallas del panel quedan centradas y los formularios usan dos columnas
 for (const [width, height] of [[1440, 900], [360, 740]]) {
   await page.setViewportSize({ width, height })
-  for (const [link, heading, pair] of [['Resumen', 'Resumen'], ['Productos', 'Productos'], ['Promoción', 'Promoción estrella', ['title', 'subtitle']], ['Sucursal', 'Sucursal', ['address', 'unit']]]) {
+  for (const [link, heading, pairs = []] of [['Resumen', 'Resumen'], ['Productos', 'Productos'], ['Promoción', 'Promoción estrella', [['title', 'subtitle'], ['startsAt', 'endsAt']]], ['Sucursal', 'Sucursal', [['address', 'unit'], ['mall', 'city'], ['phone', 'whatsapp'], ['instagramUrl', 'facebookUrl']]]]) {
     await page.goto(B + '/dashboard'); await page.getByRole('link', { name: link, exact: true }).click()
     await page.getByRole('heading', { name: heading, level: 1 }).waitFor(); await page.waitForTimeout(900)
     const box = await page.locator('[data-slot=centered-layout]:visible').boundingBox()
     const main = await page.locator('main:visible').boundingBox()
     const left = box.x - main.x, right = main.x + main.width - (box.x + box.width)
     ok(`${link} centrado a ${width}`, Math.abs(left - right) <= 16, `${left} / ${right}`)
-    ok(`${link} sin scroll horizontal a ${width}`, await overflow() <= 0, await overflow())
-    if (pair) {
+    ok(`${link} sin scroll horizontal a ${width}`, await overflow() <= 0 && await mainOverflow() <= 0, `${await overflow()} / ${await mainOverflow()}`)
+    for (const pair of pairs) {
       const [a, b] = await Promise.all(pair.map((n) => page.locator(`[data-field=${n}]:visible`).boundingBox()))
-      ok(`${link} ${width > 1000 ? 'dos columnas' : 'una columna'} a ${width}`, width > 1000 ? Math.abs(a.y - b.y) < 2 && b.x > a.x : b.y > a.y, JSON.stringify([a, b]))
+      ok(`${link} ${pair.join('+')} ${width > 1000 ? 'lado a lado' : 'apilados'} a ${width}`, width > 1000 ? Math.abs(a.y - b.y) < 2 && b.x > a.x : b.y > a.y, JSON.stringify([a, b]))
     }
     if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/${link}-${width}.png` })
   }

@@ -9,6 +9,7 @@ interface CenteredLayoutProps {
   action?: React.ReactNode
   /** Ancho de la columna: formularios o tablas */
   width?: 'form' | 'wide'
+  /** Contenido de la pantalla */
   children: React.ReactNode
 }
 

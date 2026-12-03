@@ -8,6 +8,7 @@ const meta = {
   title: 'Templates/CenteredLayout',
   component: CenteredLayout,
   parameters: { componentSource: source, layout: 'fullscreen' },
+  argTypes: { width: { control: 'radio', options: ['form', 'wide'] } },
   args: { title: 'Sucursal', description: 'Datos que se muestran en la web.', children: <p>Contenido</p> },
 } satisfies Meta<typeof CenteredLayout>
 
@@ -23,3 +24,6 @@ export const Playground: Story = {
 
 /** Ancho de formulario. */
 export const Form: Story = { args: { width: 'form' } }
+
+/** En un teléfono. */
+export const Mobile: Story = { globals: { viewport: { value: 'mobile1' } } }
