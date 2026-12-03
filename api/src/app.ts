@@ -40,8 +40,11 @@ app.get("/health", async (_req, res) => {
   // Health check enriquecido: verifica conectividad a la BD
   try {
     const client = await pool.connect();
-    await client.query("SELECT 1");
-    client.release();
+    try {
+      await client.query("SELECT 1");
+    } finally {
+      client.release();
+    }
 
     res.status(200).json({
       status: "ok",

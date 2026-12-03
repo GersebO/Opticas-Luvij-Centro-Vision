@@ -15,14 +15,34 @@ const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, is
 const page = await ctx.newPage()
 const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/google|ERR_/.test(m.text())) errors.push(m.text()) })
 await page.goto(B); await page.getByRole('heading', { name: 'Nuestro catálogo' }).waitFor(); await page.waitForTimeout(1500)
-const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+// En emulación móvil window.innerWidth crece con el contenido: se compara contra el ancho del dispositivo
+const overflow = async () => (await page.evaluate(() => document.documentElement.scrollWidth)) - page.viewportSize().width
 ok('sin scroll horizontal 360', await overflow() <= 0, await overflow())
-const text = async l => new URL(await l.getAttribute('href')).searchParams.get('text')
-ok('hero msg', await text(page.getByRole('link', { name: 'Enviar receta por WhatsApp' })) === 'Hola, quiero enviarles mi receta para cotizar.')
-ok('promo msg', await text(page.getByRole('link', { name: 'Lo quiero' })) === 'Hola, quiero la promoción Armazón + Cristales + Antirreflejo de $29.990.')
-ok('agendar msg', await text(page.getByRole('link', { name: 'Agendar hora' })) === 'Hola, quiero agendar una hora para evaluación en San Diego 2080.')
-ok('Cotizar en encabezado', await page.locator('header').getByRole('link', { name: 'Cotizar' }).isVisible())
-ok('flotante visible', await page.getByRole('link', { name: 'Cotizar por WhatsApp' }).isVisible())
+// CA-1: cada botón apunta al número correcto y lleva su mensaje
+const PHONE = 'https://wa.me/56993255004'
+const wa = async (name, locator, expected) => {
+  const url = new URL(await locator.getAttribute('href'))
+  const text = url.searchParams.get('text')
+  const good = url.origin + url.pathname === PHONE && (expected instanceof RegExp ? expected.test(text) : text === expected)
+  ok(name, good && (await locator.getAttribute('target')) === '_blank', url.href)
+}
+const GENERIC = 'Hola, vengo desde la página web y quiero cotizar.'
+const productText = (name) => new RegExp(`^Hola, quiero cotizar ${name.replace(/[()]/g, '\\$&')} \\(\\$[0-9.]+\\) que vi en la web\\.$`)
+await wa('encabezado', page.locator('header').getByRole('link', { name: 'Cotizar' }), GENERIC)
+await wa('flotante', page.getByRole('link', { name: 'Cotizar por WhatsApp' }), GENERIC)
+await wa('portada', page.getByRole('link', { name: 'Enviar receta por WhatsApp' }), 'Hola, quiero enviarles mi receta para cotizar.')
+await wa('promo', page.getByRole('link', { name: 'Lo quiero' }), 'Hola, quiero la promoción Armazón + Cristales + Antirreflejo de $29.990.')
+await wa('agendar', page.getByRole('link', { name: 'Agendar hora' }), 'Hola, quiero agendar una hora para evaluación en San Diego 2080.')
+await wa('teléfono del pie', page.locator('footer').getByRole('link', { name: '+56 9 9325 5004' }), GENERIC)
+const cards = page.locator('[data-slot=product-card]')
+ok('6 productos', await cards.count() === 6, await cards.count())
+for (const card of await cards.all()) {
+  const name = await card.getByRole('heading').textContent()
+  await wa('tarjeta ' + name, card.getByRole('link', { name: 'Cotizar' }), productText(name))
+}
+await page.getByRole('button', { name: 'Ver detalle' }).nth(1).click()
+await wa('detalle', page.getByRole('dialog').getByRole('link', { name: 'Cotizar por WhatsApp' }), productText('Deportivos Fútbol'))
+await page.keyboard.press('Escape'); await page.getByRole('dialog').waitFor({ state: 'detached' })
 const dialog = page.getByRole('dialog')
 const openIt = async () => { await page.getByRole('button', { name: 'Ver detalle' }).nth(1).click(); await dialog.waitFor() }
 const gone = async n => { await dialog.waitFor({ state: 'detached', timeout: 4000 }).then(() => ok(n, !page.url().includes('#producto'), page.url())).catch(e => ok(n, false, e.message)) }

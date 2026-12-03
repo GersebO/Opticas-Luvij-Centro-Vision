@@ -15,6 +15,11 @@ vi.mock("../../../src/services/auth");
 const auth = (role: UserRole) =>
   `Bearer ${jwt.generateTokenPair({ sub: "user-1", email: "a@b.cl", role }).accessToken}`;
 
+const expectError = (res: request.Response, status: number) => {
+  expect(res.status).toBe(status);
+  expect(res.body).toMatchObject({ success: false, data: null, error: expect.any(String) });
+};
+
 const product = { slug: "nuevo", name: "Nuevo", price: 1000 };
 
 describe("Rutas del catálogo", () => {
@@ -31,15 +36,15 @@ describe("Rutas del catálogo", () => {
   });
 
   it("401 al administrar sin sesión", async () => {
-    expect((await request(app).get("/api/v1/products/getAll")).status).toBe(401);
+    expectError(await request(app).get("/api/v1/products/getAll"), 401);
     expect((await request(app).post("/api/v1/products/upsert").send(product)).status).toBe(401);
     expect((await request(app).post("/api/v1/store/upsert").send({})).status).toBe(401);
     expect((await request(app).get("/api/v1/events/getSummary")).status).toBe(401);
   });
 
   it("403 cuando un editor intenta eliminar o un viewer editar", async () => {
-    expect((await request(app).delete("/api/v1/products/remove/x").set("Authorization", auth("editor"))).status).toBe(403);
-    expect((await request(app).post("/api/v1/products/upsert").set("Authorization", auth("viewer")).send(product)).status).toBe(403);
+    expectError(await request(app).delete("/api/v1/products/remove/x").set("Authorization", auth("editor")), 403);
+    expectError(await request(app).post("/api/v1/products/upsert").set("Authorization", auth("viewer")).send(product), 403);
   });
 
   it("400 con precio 0 y detalle por campo", async () => {
@@ -53,8 +58,9 @@ describe("Rutas del catálogo", () => {
     vi.mocked(ProductService.getBySlug).mockRejectedValue(new NotFoundError("Producto no encontrado"));
     const send = () => request(app).post("/api/v1/products/upsert").set("Authorization", auth("admin")).send(product);
     expect((await send()).status).toBe(201);
-    expect((await send()).status).toBe(409);
-    expect((await request(app).get("/api/v1/products/getBySlug/nada")).status).toBe(404);
+    expectError(await send(), 409);
+    expectError(await request(app).get("/api/v1/products/getBySlug/nada"), 404);
+    expectError(await request(app).get("/api/v1/products/getBySlug/%E0%A4%A"), 400); // URL mal codificada
   });
 
   it("400 al subir una foto de más de 5 MB o sin archivo", async () => {
@@ -69,8 +75,8 @@ describe("Rutas del catálogo", () => {
     const send = (body: object) => request(app).post("/api/v1/events/register").send(body);
     expect((await send({ type: "detail_open", origin: "catalog", email: "a@b.cl" })).status).toBe(400);
     vi.mocked(EventService.register).mockResolvedValue({ id: "1" });
-    let status = 0;
-    for (let i = 0; i < 65 && status !== 429; i++) status = (await send({ type: "detail_open", origin: "catalog" })).status;
-    expect(status).toBe(429);
+    let last = await send({ type: "detail_open", origin: "catalog" });
+    for (let i = 0; i < 65 && last.status !== 429; i++) last = await send({ type: "detail_open", origin: "catalog" });
+    expectError(last, 429);
   });
 });
