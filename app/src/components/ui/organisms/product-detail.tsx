@@ -1,9 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { Check } from 'lucide-react'
+import { Check, X } from 'lucide-react'
+import { Button } from '@/components/ui/atoms/button'
 import { Badge } from '@/components/ui/atoms/badge'
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/atoms/dialog'
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/atoms/dialog'
 import { Price } from '@/components/ui/atoms/price'
 import { ProductImage } from '@/components/ui/atoms/product-image'
 import { WhatsappButton, type WhatsappAction } from '@/components/ui/molecules/whatsapp-button'
@@ -59,7 +60,12 @@ export function ProductDetail({ product, onClose }: ProductDetailProps) {
   return (
     <Dialog open={product !== null} onOpenChange={(open) => { if (!open) onClose() }}>
       {product && (
-        <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-lg">
+        <DialogContent showCloseButton={false} className="max-h-[92dvh] overflow-y-auto sm:max-w-lg">
+          <DialogClose asChild>
+            <Button variant="secondary" size="icon-lg" aria-label="Cerrar" className="absolute top-5 right-5 z-10 rounded-full shadow">
+              <X aria-hidden />
+            </Button>
+          </DialogClose>
           {/* key: al cambiar de producto la galería vuelve a la primera foto */}
           <Gallery key={product.slug} product={product} />
           {product.tag && <Badge className="w-fit bg-ink text-ink-foreground uppercase">{product.tag}</Badge>}

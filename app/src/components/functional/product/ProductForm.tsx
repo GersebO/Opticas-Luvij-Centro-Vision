@@ -40,7 +40,8 @@ export const ProductForm: React.FC<ProductFormProps> = ({ product, onClose }) =>
         <EntityForm
           fields={FIELDS}
           values={values}
-          errors={fieldErrors}
+          // "features.0" (error de una línea) se muestra en el campo "features"
+          errors={Object.fromEntries(Object.entries(fieldErrors).map(([field, message]) => [field.split('.')[0], message]))}
           errorMessage={hasError ? errorMessage : undefined}
           isLoading={isLoading}
           onChange={(name, value) => setValues((current) => ({ ...current, [name]: value }))}

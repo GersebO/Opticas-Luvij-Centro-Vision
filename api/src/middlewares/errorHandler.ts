@@ -10,6 +10,18 @@ export function errorHandler(
   res: Response,
   _next: NextFunction,
 ): void {
+  // Errores del parser de Express (JSON mal formado, cuerpo demasiado grande): son del cliente
+  const { type, status } = err as Error & { type?: string; status?: number };
+  if (type && status && status >= 400 && status < 500) {
+    logger.warn({ type, url: req.originalUrl, method: req.method }, "Cuerpo de la solicitud rechazado");
+    res.status(status).json({
+      success: false,
+      data: null,
+      error: status === 413 ? "La solicitud es demasiado grande" : "El cuerpo de la solicitud no es válido",
+    });
+    return;
+  }
+
   if (err instanceof AppError) {
     // Errores no operacionales (bugs, estados inconsistentes) → fatal
     if (!err.isOperational) {

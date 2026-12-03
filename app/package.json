@@ -12,7 +12,8 @@
     "test:unit": "vitest run --project unit",
     "test:storybook": "vitest run --project storybook",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "test:e2e": "node e2e/landing.e2e.mjs"
   },
   "dependencies": {
     "axios": "^1.22.0",

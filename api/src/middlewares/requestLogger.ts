@@ -24,8 +24,7 @@ export function requestLogger(
       url: req.originalUrl,
       statusCode: res.statusCode,
       duration: `${duration}ms`,
-      ip: req.ip,
-      userAgent: req.headers["user-agent"],
+      // Sin IP ni user-agent: el aviso de privacidad promete no identificar a las visitas
     };
 
     if (res.statusCode >= 400) {

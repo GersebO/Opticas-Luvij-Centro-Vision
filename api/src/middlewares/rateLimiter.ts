@@ -5,7 +5,8 @@ import config from "../utils/config";
 // Rate limiter general — aplica a todos los endpoints
 export const generalLimiter = rateLimit({
   windowMs: config.rateLimit.windowMs, // 15 minutos por defecto
-  max: config.rateLimit.maxRequests,   // 100 requests por ventana
+  max: config.rateLimit.maxRequests,
+  skip: (req) => req.path.startsWith("/uploads/") || req.path === "/health", // fotos y monitoreo no cuentan   // 100 requests por ventana
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: {

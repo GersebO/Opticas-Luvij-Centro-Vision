@@ -1,5 +1,6 @@
 // src/app.ts
 import express from "express";
+import { z } from "zod";
 import path from "path";
 import cookieParser from "cookie-parser";
 import hpp from "hpp";
@@ -12,6 +13,8 @@ import { errorHandler } from "./middlewares/errorHandler";
 import { notFoundHandler } from "./middlewares/notFoundHandler";
 import pool from "./utils/database";
 import router from "./routers";
+
+z.config(z.locales.es()); // mensajes de validación en español
 
 const app = express();
 

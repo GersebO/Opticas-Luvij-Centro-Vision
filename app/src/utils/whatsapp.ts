@@ -4,8 +4,8 @@ import { formatPrice } from './format'
 export type WhatsappMessage =
   | { origin: 'header' | 'floating' | 'footer' }
   | { origin: 'hero' }
-  | { origin: 'promo'; title: string; price: number }
-  | { origin: 'product'; name: string; price: number }
+  | { origin: 'promo'; title: string; price?: number }
+  | { origin: 'product'; name: string; price?: number }
   | { origin: 'store'; address: string }
 
 export function whatsappText(message: WhatsappMessage): string {
@@ -13,9 +13,9 @@ export function whatsappText(message: WhatsappMessage): string {
     case 'hero':
       return 'Hola, quiero enviarles mi receta para cotizar.'
     case 'promo':
-      return `Hola, quiero la promoción ${message.title} de ${formatPrice(message.price)}.`
+      return `Hola, quiero la promoción ${message.title}${message.price ? ` de ${formatPrice(message.price)}` : ''}.`
     case 'product':
-      return `Hola, quiero cotizar ${message.name} (${formatPrice(message.price)}) que vi en la web.`
+      return `Hola, quiero cotizar ${message.name}${message.price ? ` (${formatPrice(message.price)})` : ''} que vi en la web.`
     case 'store':
       return `Hola, quiero agendar una hora para evaluación en ${message.address}.`
     default:

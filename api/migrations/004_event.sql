@@ -20,7 +20,8 @@ LANGUAGE sql SECURITY DEFINER
 SET search_path = app, pg_temp
 AS $function$
   INSERT INTO app.event (type, origin, slug)
-  VALUES (p_type, p_origin, p_slug)
+  -- Solo se guarda un slug que exista: no se admite texto libre (podría traer datos personales)
+  VALUES (p_type, p_origin, (SELECT slug FROM app.product WHERE slug = p_slug))
   RETURNING jsonb_build_object('id', id);
 $function$;
 

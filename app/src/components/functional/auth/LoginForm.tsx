@@ -9,11 +9,7 @@ import { Input } from '@/components/ui/atoms/input'
 import { Label } from '@/components/ui/atoms/label'
 import { Alert, AlertDescription } from '@/components/ui/atoms/alert'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/atoms/card'
-
-/** Solo rutas internas: evita redirecciones abiertas a otros dominios (?next=https://...) */
-function safeNext(next: string | null): string {
-  return next && next.startsWith('/') && !next.startsWith('//') ? next : '/dashboard'
-}
+import { safeNext } from '@/utils/safeNext'
 
 export const LoginForm: React.FC = () => {
   const router = useRouter()

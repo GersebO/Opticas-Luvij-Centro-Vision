@@ -1,5 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import sharp from "sharp";
+import { randomBytes } from "crypto";
+import { MAX_WEBP_BYTES } from "../../../src/utils/image";
 import * as ProductService from "../../../src/services/product";
 import * as ProductModel from "../../../src/models/product";
 import * as storage from "../../../src/utils/storage";
@@ -36,6 +38,22 @@ describe("ProductService", () => {
     const saved = vi.mocked(storage.saveImage).mock.calls[0][0];
     expect((await sharp(saved).metadata()).format).toBe("webp");
     expect(ProductModel.insertImage).toHaveBeenCalledWith("id-1", "/uploads/a.webp", "Frente");
+  });
+
+  it.each(["jpeg", "png", "webp"] as const)("reduce una foto %s grande y ruidosa a menos de 200 KB", async (format) => {
+    const raw = { width: 1800, height: 1200, channels: 3 as const };
+    const noisy = await sharp(randomBytes(raw.width * raw.height * 3), { raw }).toFormat(format, { quality: 95 }).toBuffer();
+    expect(noisy.length).toBeGreaterThan(MAX_WEBP_BYTES);
+    await ProductService.addImage("id-1", noisy, "");
+    const saved = vi.mocked(storage.saveImage).mock.calls[0][0];
+    expect(saved.length).toBeLessThanOrEqual(MAX_WEBP_BYTES);
+    expect((await sharp(saved).metadata()).format).toBe("webp");
+  }, 30_000);
+
+  it("delega lecturas, borrado y fotos en el model", async () => {
+    await ProductService.getAll(); await ProductService.getPublic(); await ProductService.getById("1");
+    await ProductService.remove("1"); await ProductService.removeImage("2");
+    expect(ProductModel.removeImage).toHaveBeenCalledWith("2");
   });
 
   it("rechaza un archivo que no es imagen sin guardarlo", async () => {

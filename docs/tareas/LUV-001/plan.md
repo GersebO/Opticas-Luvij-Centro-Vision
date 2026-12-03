@@ -59,3 +59,4 @@ Template propio para la landing; subida de fotos en la misma API.
 - Corrección de un error del código de la guía en `utils/errors.ts` (`instanceof` de subclases).
 - Rutas `users/*` del estándar no expuestas (fuera de alcance); el administrador se crea con `yarn create-admin`.
 - Next.js 16.5 (la guía verificó 16.4).
+- Tras la primera revisión: se editó `004_event` (aún no integrada) para guardar solo slugs existentes; `access_log off` en nginx; recorrido de navegador versionado en `app/e2e/landing.e2e.mjs` (`yarn test:e2e`, CA-1 a CA-5).

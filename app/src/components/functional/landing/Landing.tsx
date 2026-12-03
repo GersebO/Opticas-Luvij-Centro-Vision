@@ -44,6 +44,8 @@ export const Landing: React.FC = () => {
   })
 
   const price = (value: number) => (isReady ? formatPrice(value) : undefined)
+  // Mientras no se confirme el precio vigente, el mensaje de WhatsApp tampoco lo lleva
+  const quoted = (value: number) => (isReady ? value : undefined)
 
   const toView = (product: IProduct) => ({
     slug: product.slug,
@@ -53,7 +55,7 @@ export const Landing: React.FC = () => {
     description: product.description,
     features: product.features,
     images: product.images.map((image) => ({ src: assetUrl(image.url), alt: image.alt })),
-    whatsapp: whatsapp({ origin: 'product', name: product.name, price: product.price }, product.slug),
+    whatsapp: whatsapp({ origin: 'product', name: product.name, price: quoted(product.price) }, product.slug),
   })
 
   const handleOpen = (next: string) => {
@@ -74,7 +76,7 @@ export const Landing: React.FC = () => {
           whatsapp={whatsapp({ origin: 'header' })}
         />
       }
-      floating={<WhatsappButton {...whatsapp({ origin: 'floating' })} label="Cotizar por WhatsApp" floating className="@3xl/landing:hidden" />}
+      floating={<WhatsappButton {...whatsapp({ origin: 'floating' })} label="Cotizar por WhatsApp" floating className="md:hidden" />}
       footer={
         <SiteFooter
           name="Ópticas Luvij Centro Visión"
@@ -97,7 +99,7 @@ export const Landing: React.FC = () => {
           subtitle={promotion.subtitle}
           conditions={promotion.conditions}
           price={price(promotion.price)}
-          whatsapp={whatsapp({ origin: 'promo', title: `${promotion.title} ${promotion.subtitle}`.trim(), price: promotion.price })}
+          whatsapp={whatsapp({ origin: 'promo', title: `${promotion.title} ${promotion.subtitle}`.trim(), price: quoted(promotion.price) })}
         />
       )}
       <ProductGrid
