@@ -2,19 +2,21 @@
 
 import { useEffect, useState } from 'react'
 import { Alert, AlertDescription } from '@/components/ui/atoms/alert'
+import { Card, CardContent } from '@/components/ui/atoms/card'
 import { Spinner } from '@/components/ui/atoms/spinner'
 import { EntityForm, type FieldConfig, type FormValues } from '@/components/ui/organisms/entity-form'
+import { CenteredLayout } from '@/components/ui/templates/centered-layout'
 import { usePromotion } from '@/store/hooks/usePromotion.hook'
 import type { IPromotion } from '@/store/interfaces/promotion.interface'
 import { isoToLocalInput, localInputToIso, toNumber } from '@/utils/forms'
 
 const FIELDS: FieldConfig[] = [
-  { name: 'title', label: 'Título' },
-  { name: 'subtitle', label: 'Complemento del título' },
+  { name: 'title', label: 'Título', half: true },
+  { name: 'subtitle', label: 'Complemento del título', half: true },
   { name: 'price', label: 'Precio en pesos', type: 'number' },
   { name: 'conditions', label: 'Condiciones visibles', type: 'textarea' },
-  { name: 'startsAt', label: 'Inicio (vacío = sin fecha)', type: 'datetime-local' },
-  { name: 'endsAt', label: 'Término (vacío = sin fecha)', type: 'datetime-local' },
+  { name: 'startsAt', label: 'Inicio (vacío = sin fecha)', type: 'datetime-local', half: true },
+  { name: 'endsAt', label: 'Término (vacío = sin fecha)', type: 'datetime-local', half: true },
   { name: 'isActive', label: 'Activa', type: 'checkbox' },
 ]
 
@@ -67,14 +69,17 @@ export const PromotionEditor: React.FC = () => {
     promotionGetAll().then(() => setLoaded(true))
   }, [promotionGetAll])
 
-  if (!loaded) return <Spinner />
-
   return (
-    <div className="max-w-xl space-y-4 rounded-xl bg-card p-4">
-      <h1 className="text-xl font-bold">Promoción estrella</h1>
-      {hasError && promotionList.length === 0
-        ? <Alert variant="destructive"><AlertDescription>{errorMessage}</AlertDescription></Alert>
-        : <PromotionForm key={promotionList[0]?.id ?? 'new'} promotion={promotionList[0] ?? null} />}
-    </div>
+    <CenteredLayout title="Promoción estrella" description="Lo que se muestra en la franja roja de la web." width="form">
+      {!loaded ? <Spinner />
+        : hasError && promotionList.length === 0 ? <Alert variant="destructive"><AlertDescription>{errorMessage}</AlertDescription></Alert>
+        : (
+          <Card>
+            <CardContent>
+              <PromotionForm key={promotionList[0]?.id ?? 'new'} promotion={promotionList[0] ?? null} />
+            </CardContent>
+          </Card>
+        )}
+    </CenteredLayout>
   )
 }

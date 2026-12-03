@@ -56,7 +56,7 @@ await page.keyboard.press('Escape'); await gone('cierra enlace directo')
 // Panel
 await page.goto(B + '/dashboard'); await page.waitForURL(/login/); ok('panel exige sesión', true)
 await page.getByLabel('Email').fill(E2E_EMAIL); await page.getByLabel('Contraseña').fill(E2E_PASSWORD); await page.getByRole('button', { name: 'Ingresar' }).click()
-await page.getByRole('heading', { name: /Visitas del/ }).waitFor(); ok('login y resumen', true); ok('panel sin scroll horizontal', await overflow() <= 0, await overflow())
+await page.getByText(/Visitas del/).waitFor(); ok('login y resumen', true); ok('panel sin scroll horizontal', await overflow() <= 0, await overflow())
 await page.getByRole('link', { name: 'Productos' }).click(); await page.getByRole('button', { name: 'Editar Clásicos' }).click()
 await page.getByLabel('Precio en pesos').fill('0'); await page.getByRole('button', { name: 'Guardar' }).click(); ok('error por campo', await page.getByText('El precio debe ser mayor que 0').isVisible({ timeout: 3000 }).catch(() => false) || await page.getByText('El precio debe ser mayor que 0').waitFor().then(() => true))
 await page.getByLabel('Precio en pesos').fill('27990'); await page.getByRole('button', { name: 'Guardar' }).click(); await page.getByRole('cell', { name: '$27.990' }).waitFor(); ok('guarda precio', true)
@@ -70,6 +70,24 @@ await page.waitForTimeout(800); ok('foto carga', await page.evaluate(() => [...d
 // API caída: copia guardada
 await page.route(API + '/api/**', r => r.abort()); await page.reload(); await page.getByText('Mostrando una copia del catálogo').waitFor(); ok('copia local si la API falla', await page.getByText('$27.990').first().isVisible())
 await page.unroute(API + '/api/**')
+// LUV-002: las pantallas del panel quedan centradas y los formularios usan dos columnas
+for (const [width, height] of [[1440, 900], [360, 740]]) {
+  await page.setViewportSize({ width, height })
+  for (const [link, heading, pair] of [['Resumen', 'Resumen'], ['Productos', 'Productos'], ['Promoción', 'Promoción estrella', ['title', 'subtitle']], ['Sucursal', 'Sucursal', ['address', 'unit']]]) {
+    await page.goto(B + '/dashboard'); await page.getByRole('link', { name: link, exact: true }).click()
+    await page.getByRole('heading', { name: heading, level: 1 }).waitFor(); await page.waitForTimeout(900)
+    const box = await page.locator('[data-slot=centered-layout]:visible').boundingBox()
+    const main = await page.locator('main:visible').boundingBox()
+    const left = box.x - main.x, right = main.x + main.width - (box.x + box.width)
+    ok(`${link} centrado a ${width}`, Math.abs(left - right) <= 16, `${left} / ${right}`)
+    ok(`${link} sin scroll horizontal a ${width}`, await overflow() <= 0, await overflow())
+    if (pair) {
+      const [a, b] = await Promise.all(pair.map((n) => page.locator(`[data-field=${n}]:visible`).boundingBox()))
+      ok(`${link} ${width > 1000 ? 'dos columnas' : 'una columna'} a ${width}`, width > 1000 ? Math.abs(a.y - b.y) < 2 && b.x > a.x : b.y > a.y, JSON.stringify([a, b]))
+    }
+    if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/${link}-${width}.png` })
+  }
+}
 const wide = await browser.newPage({ viewport: { width: 1280, height: 800 } }); await wide.goto(B); await wide.waitForTimeout(1500); ok('sin scroll horizontal en escritorio', await wide.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
 ok('sin errores de página', errors.filter(e => !/400|404|401|Failed to load/.test(e)).length === 0, errors.join('\n'))
 await browser.close()

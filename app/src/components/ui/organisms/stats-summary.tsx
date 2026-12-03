@@ -19,32 +19,36 @@ interface StatsSummaryProps {
 
 function CountTable({ title, rows }: { title: string; rows: CountRow[] }) {
   return (
-    <section className="space-y-2">
-      <h2 className="font-semibold">{title}</h2>
-      {rows.length === 0 ? <p className="text-sm text-muted-foreground">Sin registros en el período.</p> : (
-        <Table>
-          <TableHeader><TableRow><TableHead>{title.replace('Por ', '')}</TableHead><TableHead>Clics a WhatsApp</TableHead><TableHead>Detalles abiertos</TableHead></TableRow></TableHeader>
-          <TableBody>
-            {rows.map((row) => (
-              <TableRow key={row.key}><TableCell className="capitalize">{row.label}</TableCell><TableCell>{row.whatsappClicks}</TableCell><TableCell>{row.detailOpens}</TableCell></TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      )}
-    </section>
+    <Card>
+      <CardHeader><CardTitle><h2>{title}</h2></CardTitle></CardHeader>
+      <CardContent>
+        {rows.length === 0 ? <p className="text-sm text-muted-foreground">Sin registros en el período.</p> : (
+          <Table>
+            <TableHeader><TableRow><TableHead className="capitalize">{title.replace('Por ', '')}</TableHead><TableHead className="text-right">WhatsApp</TableHead><TableHead className="text-right">Detalles</TableHead></TableRow></TableHeader>
+            <TableBody>
+              {rows.map((row) => (
+                <TableRow key={row.key}><TableCell className="whitespace-normal">{row.label}</TableCell><TableCell className="text-right tabular-nums">{row.whatsappClicks}</TableCell><TableCell className="text-right tabular-nums">{row.detailOpens}</TableCell></TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
+      </CardContent>
+    </Card>
   )
 }
 
 export function StatsSummary({ totals, byProduct, byDate }: StatsSummaryProps) {
   return (
-    <div className="space-y-6">
+    <div className="@container/stats space-y-4">
       <div className="grid grid-cols-2 gap-4">
         {[['Clics a WhatsApp', totals.whatsappClicks], ['Detalles abiertos', totals.detailOpens]].map(([label, value]) => (
-          <Card key={label}><CardHeader><CardTitle className="text-sm">{label}</CardTitle></CardHeader><CardContent className="text-3xl font-extrabold">{value}</CardContent></Card>
+          <Card key={label} className="text-center"><CardHeader><CardTitle className="text-sm text-muted-foreground">{label}</CardTitle></CardHeader><CardContent className="text-4xl font-extrabold tabular-nums">{value}</CardContent></Card>
         ))}
       </div>
-      <CountTable title="Por producto" rows={byProduct} />
-      <CountTable title="Por fecha" rows={byDate} />
+      <div className="grid items-start gap-4 @3xl/stats:grid-cols-2">
+        <CountTable title="Por producto" rows={byProduct} />
+        <CountTable title="Por fecha" rows={byDate} />
+      </div>
     </div>
   )
 }

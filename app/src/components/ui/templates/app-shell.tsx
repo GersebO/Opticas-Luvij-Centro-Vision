@@ -16,7 +16,7 @@ export function AppShell({ brand, sidebar, header, children }: AppShellProps) {
     <div className="@container/shell h-full">
       <div className="flex h-full flex-col @3xl/shell:flex-row">
         <aside className="space-y-4 bg-ink p-4 text-ink-foreground @3xl/shell:w-56 @3xl/shell:shrink-0">
-          <Link href={brand.href}><Logo brand={brand} tone="dark" /></Link>
+          <Link href={brand.href} className="block"><Logo brand={brand} tone="dark" /></Link>
           {sidebar}
         </aside>
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
