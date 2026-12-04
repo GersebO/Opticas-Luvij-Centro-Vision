@@ -90,7 +90,7 @@ export function SiteFooter({ logo, closingLogo, description, socials, branches, 
         </div>
       </div>
       {/* El margen inferior deja libre el botón flotante de WhatsApp */}
-      <div data-slot="footer-closing" className="flex flex-col items-center gap-3 border-t bg-surface px-4 pt-8 pb-24 text-center @3xl/landing:pb-8">
+      <div data-slot="footer-closing" className="flex flex-col items-center gap-1 border-t bg-surface px-4 pt-4 pb-20 text-center @3xl/landing:pb-3">
         {closingLogo}
         <p>{copyright}</p>
         <Link href={privacyHref} className="py-1 font-semibold underline">Aviso de privacidad</Link>
