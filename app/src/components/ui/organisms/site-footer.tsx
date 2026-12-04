@@ -36,7 +36,7 @@ const LINK = 'w-fit py-1 hover:text-brand hover:underline'
 
 export function SiteFooter({ logo, description, socials, branches, links, phone, phoneHref, onPhoneClick, email, responseNote, whatsapp, copyright, privacyHref }: SiteFooterProps) {
   return (
-    <footer className="border-t-8 border-brand bg-card px-4 pt-12 pb-8 text-sm">
+    <footer className="border-t-8 border-brand bg-card px-4 pt-12 pb-24 text-sm">
       <div className="mx-auto grid max-w-6xl gap-10 @2xl/landing:grid-cols-2 @5xl/landing:grid-cols-[1.3fr_1.2fr_1fr_1.2fr]">
         <div className="flex flex-col items-start gap-4">
           {logo}

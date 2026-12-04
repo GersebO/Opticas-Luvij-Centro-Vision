@@ -11,7 +11,6 @@ import { SiteHeader } from '@/components/ui/organisms/site-header'
 import { StoreSection } from '@/components/ui/organisms/store-section'
 import { LandingLayout } from '@/components/ui/templates/landing-layout'
 import { brand } from '@/config/brand'
-import { footerBrand } from '@/config/footerBrand'
 import { branchHours, contactEmail, extraBranches, mainBranchName } from '@/data/extraBranches'
 import { useCatalog } from '@/store/hooks/useCatalog.hook'
 import type { EventOrigin } from '@/store/interfaces/event.interface'
@@ -90,7 +89,6 @@ export const Landing: React.FC = () => {
     <LandingLayout
       brand={brand}
       homeHref="/"
-      footerLogo={footerBrand}
       header={
         <SiteHeader
           links={[{ href: '#catalogo', label: 'Catálogo' }, { href: '#sucursal', label: 'Sucursal' }]}
