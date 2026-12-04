@@ -11,6 +11,7 @@ import { SiteHeader } from '@/components/ui/organisms/site-header'
 import { StoreSection } from '@/components/ui/organisms/store-section'
 import { LandingLayout } from '@/components/ui/templates/landing-layout'
 import { brand } from '@/config/brand'
+import { footerBrand } from '@/config/footerBrand'
 import { branchHours, contactEmail, extraBranches, mainBranchName } from '@/data/extraBranches'
 import { useCatalog } from '@/store/hooks/useCatalog.hook'
 import type { EventOrigin } from '@/store/interfaces/event.interface'
@@ -89,6 +90,7 @@ export const Landing: React.FC = () => {
     <LandingLayout
       brand={brand}
       homeHref="/"
+      closingBrand={footerBrand}
       header={
         <SiteHeader
           links={[{ href: '#catalogo', label: 'Catálogo' }, { href: '#sucursal', label: 'Sucursal' }]}
@@ -96,9 +98,10 @@ export const Landing: React.FC = () => {
         />
       }
       floating={<WhatsappButton {...whatsapp({ origin: 'floating' })} label="Cotizar por WhatsApp" floating className="md:hidden" />}
-      footer={(logo) => (
+      footer={(logo, closingLogo) => (
         <SiteFooter
           logo={logo}
+          closingLogo={closingLogo}
           description="Salud visual accesible en Santiago. Marcos de tendencia y cristales monofocales, bifocales, multifocales digitales y fotocromáticos G2."
           socials={[
             ...(storeInfo.instagramUrl ? [{ label: 'Instagram', href: storeInfo.instagramUrl }] : []),
@@ -112,7 +115,7 @@ export const Landing: React.FC = () => {
           email={contactEmail}
           responseNote="Respuesta por WhatsApp en menos de 15 min"
           whatsapp={footerWhatsapp}
-          copyright="© 2026 Ópticas Luvij Centro Visión. Todos los derechos reservados. Santiago, Chile."
+          copyright="© 2026 Ópticas Luvij Centro Visión"
           privacyHref="/privacidad"
         />
       )}

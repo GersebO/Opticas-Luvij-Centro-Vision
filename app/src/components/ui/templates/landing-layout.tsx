@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Logo, type LogoBrand } from '@/components/ui/atoms/logo'
+import { LogoFull } from '@/components/ui/atoms/logo-full'
 
 interface LandingLayoutProps {
   /** Marca (el logo vive en el template) */
@@ -8,15 +9,17 @@ interface LandingLayoutProps {
   homeHref: string
   /** Navegación del encabezado fijo */
   header: React.ReactNode
-  /** Pie de página; recibe el logo porque este solo vive en el template */
-  footer?: (logo: React.ReactNode) => React.ReactNode
+  /** Marca del logo azul que cierra la página */
+  closingBrand?: LogoBrand
+  /** Pie de página; recibe los logos porque estos solo viven en el template */
+  footer?: (logo: React.ReactNode, closingLogo: React.ReactNode) => React.ReactNode
   /** Elemento flotante */
   floating?: React.ReactNode
   children: React.ReactNode
 }
 
 /** Página pública de la landing. Excepción aprobada en LUV-001 (el estándar trae app-shell y auth-layout). */
-export function LandingLayout({ brand, homeHref, header, footer, floating, children }: LandingLayoutProps) {
+export function LandingLayout({ brand, homeHref, header, closingBrand, footer, floating, children }: LandingLayoutProps) {
   return (
     <>
     <div className="@container/landing min-h-dvh w-full">
@@ -27,7 +30,7 @@ export function LandingLayout({ brand, homeHref, header, footer, floating, child
         </div>
       </header>
       <main>{children}</main>
-      {footer?.(<Logo brand={brand} />)}
+      {footer?.(<Logo brand={brand} />, closingBrand && <LogoFull brand={closingBrand} />)}
     </div>
     {/* Fuera del contenedor: en navegadores antiguos @container atraparía un elemento fixed */}
     {floating}

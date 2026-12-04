@@ -5,6 +5,8 @@ import { WhatsappButton, type WhatsappAction } from '@/components/ui/molecules/w
 interface SiteFooterProps {
   /** Logo; lo entrega el template */
   logo?: React.ReactNode
+  /** Logo que cierra la página; lo entrega el template */
+  closingLogo?: React.ReactNode
   /** Texto breve bajo el logo */
   description: string
   /** Redes sociales confirmadas; vacío = no se muestran */
@@ -34,10 +36,10 @@ interface SiteFooterProps {
 const TITLE = 'text-sm font-bold tracking-wider uppercase'
 const LINK = 'w-fit py-1 hover:text-brand hover:underline'
 
-export function SiteFooter({ logo, description, socials, branches, links, phone, phoneHref, onPhoneClick, email, responseNote, whatsapp, copyright, privacyHref }: SiteFooterProps) {
+export function SiteFooter({ logo, closingLogo, description, socials, branches, links, phone, phoneHref, onPhoneClick, email, responseNote, whatsapp, copyright, privacyHref }: SiteFooterProps) {
   return (
-    <footer className="border-t-8 border-brand bg-card px-4 pt-12 pb-24 text-sm">
-      <div className="mx-auto grid max-w-6xl gap-10 @2xl/landing:grid-cols-2 @5xl/landing:grid-cols-[1.3fr_1.2fr_1fr_1.2fr]">
+    <footer className="border-t-8 border-brand bg-card text-sm">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 @2xl/landing:grid-cols-2 @5xl/landing:grid-cols-[1.3fr_1.2fr_1fr_1.2fr]">
         <div className="flex flex-col items-start gap-4">
           {logo}
           <p className="leading-relaxed text-muted-foreground">{description}</p>
@@ -87,9 +89,11 @@ export function SiteFooter({ logo, description, socials, branches, links, phone,
           <WhatsappButton {...whatsapp} label="Hablar con un asesor" className="mt-2 w-full" />
         </div>
       </div>
-      <div className="mx-auto mt-10 flex max-w-6xl flex-wrap justify-between gap-3 border-t pt-6 text-muted-foreground">
+      {/* El margen inferior deja libre el botón flotante de WhatsApp */}
+      <div data-slot="footer-closing" className="flex flex-col items-center gap-3 border-t bg-surface px-4 pt-8 pb-24 text-center @3xl/landing:pb-8">
+        {closingLogo}
         <p>{copyright}</p>
-        <Link href={privacyHref} className="py-1 underline">Aviso de privacidad</Link>
+        <Link href={privacyHref} className="py-1 font-semibold underline">Aviso de privacidad</Link>
       </div>
     </footer>
   )

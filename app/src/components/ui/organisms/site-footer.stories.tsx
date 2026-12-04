@@ -27,7 +27,7 @@ const meta = {
     email: 'opticasluvij@gmail.com',
     responseNote: 'Respuesta por WhatsApp en menos de 15 min',
     whatsapp,
-    copyright: '© 2026 Ópticas Luvij Centro Visión. Todos los derechos reservados. Santiago, Chile.',
+    copyright: '© 2026 Ópticas Luvij Centro Visión',
     privacyHref: '/privacidad',
   },
 } satisfies Meta<typeof SiteFooter>
@@ -39,6 +39,9 @@ type Story = StoryObj<typeof meta>
 export const Playground: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
+    const closing = within(canvasElement.querySelector('[data-slot="footer-closing"]') as HTMLElement)
+    await expect(closing.getByText(args.copyright)).toBeVisible()
+    await expect(closing.getByRole('link', { name: 'Aviso de privacidad' })).toHaveAttribute('href', '/privacidad')
     await expect(canvas.getByText('Sucursal 2: Franklin')).toBeVisible()
     await expect(canvas.getAllByText(hours)).toHaveLength(2)
     await expect(canvas.getByRole('link', { name: 'Catálogo de armazones' })).toHaveAttribute('href', '#catalogo')

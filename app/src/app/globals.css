@@ -8,6 +8,8 @@
   --color-brand: var(--brand);
   --color-brand-strong: var(--brand-strong);
   --color-brand-foreground: var(--brand-foreground);
+  --color-logo-navy: var(--logo-navy);
+  --color-logo-sky: var(--logo-sky);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-surface: var(--surface);
@@ -62,6 +64,21 @@
   --brand: #e60000;
   --brand-strong: #b80000;
   --brand-foreground: #ffffff;
+  /* Azules propios del logo del cierre (LUV-005): no se usan en el resto de la web */
+  --logo-navy: #163a66;
+  --logo-sky: #3f7cab;
+  --logo-ray: #86bfe6;
+  --logo-steel-light: #cfe4f3;
+  --logo-steel: #6a9bc0;
+  --logo-steel-dark: #2a5379;
+  --logo-ocean-light: #62bfe6;
+  --logo-ocean: #1c74ad;
+  --logo-ocean-dark: #0d3c69;
+  --logo-land: #4d8247;
+  --logo-land-deep: #2f5c3a;
+  --logo-land-dry: #a8905c;
+  --logo-ice: #dcebe4;
+  --logo-shine: #ffffff;
   --ink: #0a0a0a;
   --ink-foreground: #ffffff;
   --surface: #f5f5f5;
