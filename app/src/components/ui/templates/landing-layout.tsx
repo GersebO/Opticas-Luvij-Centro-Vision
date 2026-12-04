@@ -33,7 +33,7 @@ export function LandingLayout({ brand, homeHref, header, footer, footerLogo, flo
       {footer}
       {footerLogo && (
         // El margen inferior deja libre el botón flotante de WhatsApp
-        <div className="border-t bg-card px-4 pt-8 pb-24"><LogoFull brand={footerLogo} /></div>
+        <div className="border-t bg-card px-4 pt-6 pb-24"><LogoFull brand={footerLogo} /></div>
       )}
     </div>
     {/* Fuera del contenedor: en navegadores antiguos @container atraparía un elemento fixed */}

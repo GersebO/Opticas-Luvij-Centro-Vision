@@ -15,10 +15,10 @@ interface LogoFullProps {
 /** Logo azul completo: ojo con globo y el nombre centrado debajo. */
 export function LogoFull({ brand, className }: LogoFullProps) {
   return (
-    <span data-slot="logo-full" className={cn('flex flex-col items-center gap-2 text-center', logoFont.className, className)}>
-      <LogoMark className="h-auto w-72 max-w-full" />
-      <span className="text-3xl font-bold text-logo-navy">{brand.name}</span>
-      {brand.tagline && <span className="text-xl font-medium text-logo-sky">{brand.tagline}</span>}
+    <span data-slot="logo-full" className={cn('flex flex-col items-center gap-1 text-center', logoFont.className, className)}>
+      <LogoMark className="h-auto w-48 max-w-full" />
+      <span className="text-2xl font-bold text-logo-navy">{brand.name}</span>
+      {brand.tagline && <span className="text-base font-medium text-logo-sky">{brand.tagline}</span>}
     </span>
   )
 }
