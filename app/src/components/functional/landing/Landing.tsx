@@ -114,7 +114,7 @@ export const Landing: React.FC = () => {
           email={contactEmail}
           responseNote="Respuesta por WhatsApp en menos de 15 min"
           whatsapp={footerWhatsapp}
-          copyright={`© ${new Date().getFullYear()} Ópticas Luvij Centro Visión. Todos los derechos reservados. Santiago, Chile.`}
+          copyright="© 2026 Ópticas Luvij Centro Visión. Todos los derechos reservados. Santiago, Chile."
           privacyHref="/privacidad"
         />
       )}
