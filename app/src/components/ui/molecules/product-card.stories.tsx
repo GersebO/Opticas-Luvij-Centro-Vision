@@ -22,3 +22,15 @@ export const Playground: Story = {
     await expect(args.onOpen).toHaveBeenCalledWith('deportivos')
   },
 }
+
+/** El precio va siempre bajo el nombre, alineado a la izquierda, aunque ambos quepan en una línea. */
+export const PriceBelowName: Story = {
+  args: { product: { ...product, name: 'Sol' } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const name = canvas.getByRole('heading', { name: 'Sol' }).getBoundingClientRect()
+    const price = canvas.getByText(product.price).getBoundingClientRect()
+    await expect(price.top).toBeGreaterThanOrEqual(name.bottom)
+    await expect(Math.abs(price.left - name.left)).toBeLessThan(1)
+  },
+}

@@ -8,7 +8,7 @@ const inter = Inter({ variable: '--font-sans', subsets: ['latin'] })
 export const metadata: Metadata = {
   metadataBase: new URL(config.siteUrl),
   title: 'Ópticas Luvij Centro Visión | Lentes y cotización por WhatsApp',
-  description: 'Armazones, cristales y promoción estrella en San Diego 2080, Santiago. Envía tu receta y cotiza por WhatsApp.',
+  description: 'Armazones, cristales y promoción estrella en San Diego 2080 y Avenida Franklin 991, Santiago. Envía tu receta y cotiza por WhatsApp.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -30,7 +30,7 @@ export function ProductCard({ product, onOpen }: ProductCardProps) {
         {product.tag && <Badge className="absolute top-3 left-3 bg-ink text-ink-foreground uppercase">{product.tag}</Badge>}
       </button>
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex flex-col items-start gap-1">
           <h3 className="text-xl font-extrabold uppercase">{product.name}</h3>
           <Price value={product.price} className="text-2xl text-brand" />
         </div>
