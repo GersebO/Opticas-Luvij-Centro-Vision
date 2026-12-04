@@ -11,6 +11,8 @@ import { SiteHeader } from '@/components/ui/organisms/site-header'
 import { StoreSection } from '@/components/ui/organisms/store-section'
 import { LandingLayout } from '@/components/ui/templates/landing-layout'
 import { brand } from '@/config/brand'
+import { footerBrand } from '@/config/footerBrand'
+import { extraBranches } from '@/data/extraBranches'
 import { useCatalog } from '@/store/hooks/useCatalog.hook'
 import type { EventOrigin } from '@/store/interfaces/event.interface'
 import type { IProduct } from '@/store/interfaces/product.interface'
@@ -64,12 +66,14 @@ export const Landing: React.FC = () => {
   }
 
   const fullAddress = [storeInfo.address, storeInfo.unit, storeInfo.city].filter(Boolean).join(', ')
+  const mapUrl = (address: string, city: string) => `https://www.google.com/maps?q=${encodeURIComponent(`${address}, ${city}`)}&output=embed`
   const footerWhatsapp = whatsapp({ origin: 'footer' })
 
   return (
     <LandingLayout
       brand={brand}
       homeHref="/"
+      footerLogo={footerBrand}
       header={
         <SiteHeader
           links={[{ href: '#catalogo', label: 'Catálogo' }, { href: '#sucursal', label: 'Sucursal' }]}
@@ -81,6 +85,7 @@ export const Landing: React.FC = () => {
         <SiteFooter
           name="Ópticas Luvij Centro Visión"
           address={fullAddress}
+          extraAddresses={extraBranches.map((branch) => `${branch.address}, ${branch.city}`)}
           phone={storeInfo.phone}
           phoneHref={footerWhatsapp.href}
           onPhoneClick={footerWhatsapp.onClick}
@@ -113,8 +118,13 @@ export const Landing: React.FC = () => {
         mall={storeInfo.mall}
         city={storeInfo.city}
         schedule={storeInfo.schedule}
-        mapUrl={`https://www.google.com/maps?q=${encodeURIComponent(`${storeInfo.address}, ${storeInfo.city}`)}&output=embed`}
+        mapUrl={mapUrl(storeInfo.address, storeInfo.city)}
         whatsapp={whatsapp({ origin: 'store', address: storeInfo.address })}
+        extraBranches={extraBranches.map((branch) => ({
+          ...branch,
+          mapUrl: mapUrl(branch.address, branch.city),
+          whatsapp: whatsapp({ origin: 'store', address: branch.address }),
+        }))}
       />
       <ProductDetail product={selected ? toView(selected) : null} onClose={close} />
     </LandingLayout>

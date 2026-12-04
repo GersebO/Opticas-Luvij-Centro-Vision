@@ -8,6 +8,9 @@
   --color-brand: var(--brand);
   --color-brand-strong: var(--brand-strong);
   --color-brand-foreground: var(--brand-foreground);
+  --color-logo-navy: var(--logo-navy);
+  --color-logo-sky: var(--logo-sky);
+  --color-logo-ray: var(--logo-ray);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-surface: var(--surface);
@@ -62,6 +65,19 @@
   --brand: #e60000;
   --brand-strong: #b80000;
   --brand-foreground: #ffffff;
+  /* Azules propios del logo (LUV-005): solo para el logo del pie */
+  --logo-navy: #163a66;
+  --logo-sky: #3f7cab;
+  --logo-ray: #9fcdea;
+  --logo-steel-light: #bfd9ec;
+  --logo-steel: #5f90b5;
+  --logo-steel-dark: #2c5578;
+  --logo-ocean-light: #58b7e0;
+  --logo-ocean: #1b6fa8;
+  --logo-ocean-dark: #0d3a66;
+  --logo-land: #4f8a4c;
+  --logo-land-dry: #8a7a4a;
+  --logo-shine: #ffffff;
   --ink: #0a0a0a;
   --ink-foreground: #ffffff;
   --surface: #f5f5f5;

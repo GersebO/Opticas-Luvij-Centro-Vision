@@ -12,6 +12,7 @@ describe('mensajes de WhatsApp (RF-F08)', () => {
     [{ origin: 'promo' as const, title: 'Armazón + Cristales + Antirreflejo', price: 29990 }, 'Hola, quiero la promoción Armazón + Cristales + Antirreflejo de $29.990.'],
     [{ origin: 'product' as const, name: 'Metálicos', price: 34990 }, 'Hola, quiero cotizar Metálicos ($34.990) que vi en la web.'],
     [{ origin: 'store' as const, address: 'San Diego 2080' }, 'Hola, quiero agendar una hora para evaluación en San Diego 2080.'],
+    [{ origin: 'store' as const, address: 'Avenida Franklin 991' }, 'Hola, quiero agendar una hora para evaluación en Avenida Franklin 991.'],
   ])('%o', (message, text) => {
     expect(whatsappText(message)).toBe(text)
   })
