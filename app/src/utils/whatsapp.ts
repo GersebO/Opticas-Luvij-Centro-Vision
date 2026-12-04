@@ -2,7 +2,8 @@ import { formatPrice } from './format'
 
 /** Mensajes de WhatsApp según el origen (requerimiento, "Mensajes de WhatsApp"). */
 export type WhatsappMessage =
-  | { origin: 'header' | 'floating' | 'footer' }
+  | { origin: 'header' | 'floating' }
+  | { origin: 'footer'; topic?: string }
   | { origin: 'hero' }
   | { origin: 'promo'; title: string; price?: number }
   | { origin: 'product'; name: string; price?: number }
@@ -18,6 +19,9 @@ export function whatsappText(message: WhatsappMessage): string {
       return `Hola, quiero cotizar ${message.name}${message.price ? ` (${formatPrice(message.price)})` : ''} que vi en la web.`
     case 'store':
       return `Hola, quiero agendar una hora para evaluación en ${message.address}.`
+    case 'footer':
+      if (message.topic) return `Hola, quiero consultar por ${message.topic}.`
+    // sin tema, usa el mensaje general
     default:
       return 'Hola, vengo desde la página web y quiero cotizar.'
   }

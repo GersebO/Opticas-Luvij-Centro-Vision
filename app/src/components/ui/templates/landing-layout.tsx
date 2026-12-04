@@ -9,8 +9,8 @@ interface LandingLayoutProps {
   homeHref: string
   /** Navegación del encabezado fijo */
   header: React.ReactNode
-  /** Pie de página */
-  footer?: React.ReactNode
+  /** Pie de página; recibe el logo porque este solo vive en el template */
+  footer?: (logo: React.ReactNode) => React.ReactNode
   /** Logo azul que cierra la página, bajo el pie */
   footerLogo?: LogoBrand
   /** Elemento flotante */
@@ -30,7 +30,7 @@ export function LandingLayout({ brand, homeHref, header, footer, footerLogo, flo
         </div>
       </header>
       <main>{children}</main>
-      {footer}
+      {footer?.(<Logo brand={brand} />)}
       {footerLogo && (
         // El margen inferior deja libre el botón flotante de WhatsApp
         <div className="border-t bg-card px-4 pt-6 pb-24"><LogoFull brand={footerLogo} /></div>

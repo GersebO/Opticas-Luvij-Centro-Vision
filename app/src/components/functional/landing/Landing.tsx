@@ -12,7 +12,7 @@ import { StoreSection } from '@/components/ui/organisms/store-section'
 import { LandingLayout } from '@/components/ui/templates/landing-layout'
 import { brand } from '@/config/brand'
 import { footerBrand } from '@/config/footerBrand'
-import { extraBranches } from '@/data/extraBranches'
+import { branchHours, contactEmail, extraBranches, mainBranchName } from '@/data/extraBranches'
 import { useCatalog } from '@/store/hooks/useCatalog.hook'
 import type { EventOrigin } from '@/store/interfaces/event.interface'
 import type { IProduct } from '@/store/interfaces/product.interface'
@@ -65,9 +65,26 @@ export const Landing: React.FC = () => {
     open(next)
   }
 
-  const fullAddress = [storeInfo.address, storeInfo.unit, storeInfo.city].filter(Boolean).join(', ')
-  const mapUrl = (address: string, city: string) => `https://www.google.com/maps?q=${encodeURIComponent(`${address}, ${city}`)}&output=embed`
+  const mapQuery = (address: string, city: string) => encodeURIComponent(`${address}, ${city}`)
+  const maps = (address: string, city: string) => ({
+    mapUrl: `https://www.google.com/maps?q=${mapQuery(address, city)}&output=embed`,
+    mapLink: `https://www.google.com/maps/search/?api=1&query=${mapQuery(address, city)}`,
+  })
+  const mainHours = storeInfo.schedule ?? branchHours
   const footerWhatsapp = whatsapp({ origin: 'footer' })
+  const consult = (label: string, topic?: string) => ({ label, external: true, ...whatsapp({ origin: 'footer', topic }) })
+  const footerBranches = [
+    { title: `Sucursal 1: ${mainBranchName}`, address: [storeInfo.address, storeInfo.unit].filter(Boolean).join(', '), schedule: mainHours },
+    ...extraBranches.map((branch, index) => ({ title: `Sucursal ${index + 2}: ${branch.name}`, address: branch.address, schedule: branchHours })),
+  ]
+  const footerLinks = [
+    { label: 'Catálogo de armazones', href: '#catalogo' },
+    ...(productList.some((p) => p.slug === 'filtro-azul') ? [{ label: 'Lentes con filtro azul', href: '#producto/filtro-azul' }] : []),
+    consult('Fotocromáticos (G2)', 'cristales fotocromáticos G2'),
+    consult('Multifocales digitales', 'multifocales digitales'),
+    consult('Cotizador online'),
+    { label: 'Sucursales', href: '#sucursal' },
+  ]
 
   return (
     <LandingLayout
@@ -81,21 +98,26 @@ export const Landing: React.FC = () => {
         />
       }
       floating={<WhatsappButton {...whatsapp({ origin: 'floating' })} label="Cotizar por WhatsApp" floating className="md:hidden" />}
-      footer={
+      footer={(logo) => (
         <SiteFooter
-          name="Ópticas Luvij Centro Visión"
-          address={fullAddress}
-          extraAddresses={extraBranches.map((branch) => `${branch.address}, ${branch.city}`)}
-          phone={storeInfo.phone}
-          phoneHref={footerWhatsapp.href}
-          onPhoneClick={footerWhatsapp.onClick}
+          logo={logo}
+          description="Salud visual accesible en Santiago. Marcos de tendencia y cristales monofocales, bifocales, multifocales digitales y fotocromáticos G2."
           socials={[
             ...(storeInfo.instagramUrl ? [{ label: 'Instagram', href: storeInfo.instagramUrl }] : []),
             ...(storeInfo.facebookUrl ? [{ label: 'Facebook', href: storeInfo.facebookUrl }] : []),
           ]}
+          branches={footerBranches}
+          links={footerLinks}
+          phone={storeInfo.phone}
+          phoneHref={footerWhatsapp.href}
+          onPhoneClick={footerWhatsapp.onClick}
+          email={contactEmail}
+          responseNote="Respuesta por WhatsApp en menos de 15 min"
+          whatsapp={footerWhatsapp}
+          copyright={`© ${new Date().getFullYear()} Ópticas Luvij Centro Visión. Todos los derechos reservados. Santiago, Chile.`}
           privacyHref="/privacidad"
         />
-      }
+      )}
     >
       <HeroBanner highlight="Envío a domicilio sin costo" whatsapp={whatsapp({ origin: 'hero' })} />
       {promotion && (
@@ -117,12 +139,14 @@ export const Landing: React.FC = () => {
         unit={storeInfo.unit}
         mall={storeInfo.mall}
         city={storeInfo.city}
-        schedule={storeInfo.schedule}
-        mapUrl={mapUrl(storeInfo.address, storeInfo.city)}
+        schedule={mainHours}
+        {...maps(storeInfo.address, storeInfo.city)}
         whatsapp={whatsapp({ origin: 'store', address: storeInfo.address })}
         extraBranches={extraBranches.map((branch) => ({
-          ...branch,
-          mapUrl: mapUrl(branch.address, branch.city),
+          address: branch.address,
+          city: branch.city,
+          schedule: branchHours,
+          ...maps(branch.address, branch.city),
           whatsapp: whatsapp({ origin: 'store', address: branch.address }),
         }))}
       />

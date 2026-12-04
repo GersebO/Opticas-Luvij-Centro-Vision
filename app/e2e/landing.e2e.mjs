@@ -33,7 +33,7 @@ await wa('flotante', page.getByRole('link', { name: 'Cotizar por WhatsApp' }), G
 await wa('portada', page.getByRole('link', { name: 'Enviar receta por WhatsApp' }), 'Hola, quiero enviarles mi receta para cotizar.')
 await wa('promo', page.getByRole('link', { name: 'Lo quiero' }), 'Hola, quiero la promoción Armazón + Cristales + Antirreflejo de $29.990.')
 await wa('agendar', page.getByRole('link', { name: 'Agendar hora' }), 'Hola, quiero agendar una hora para evaluación en San Diego 2080.')
-await page.getByRole('button', { name: 'Avenida Franklin 991' }).click()
+await page.getByRole('button', { name: 'Ver en el mapa: Avenida Franklin 991' }).click()
 await wa('agendar sucursal 2', page.getByRole('link', { name: 'Agendar hora' }), 'Hola, quiero agendar una hora para evaluación en Avenida Franklin 991.')
 await wa('teléfono del pie', page.locator('footer').getByRole('link', { name: '+56 9 9325 5004' }), GENERIC)
 const cards = page.locator('[data-slot=product-card]')

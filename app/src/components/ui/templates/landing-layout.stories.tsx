@@ -20,11 +20,11 @@ export const Playground: Story = {}
 
 /** Con el logo azul al final de la página. */
 export const WithFooterLogo: Story = {
-  args: { footer: <footer>Pie</footer>, footerLogo: { name: 'Ópticas LUVIJ', tagline: 'Centro Visión' } },
+  args: { footer: (logo: React.ReactNode) => <footer>{logo}Pie</footer>, footerLogo: { name: 'Ópticas LUVIJ', tagline: 'Centro Visión' } },
   play: async ({ canvasElement }) => {
     const logo = canvasElement.querySelector('[data-slot="logo-full"]') as HTMLElement
     await expect(within(logo).getByText('Ópticas LUVIJ')).toBeVisible()
-    await expect(logo.getBoundingClientRect().top).toBeGreaterThan(within(canvasElement).getByText('Pie').getBoundingClientRect().bottom)
+    await expect(logo.getBoundingClientRect().top).toBeGreaterThan(canvasElement.querySelector('footer')!.getBoundingClientRect().bottom - 1)
     // Espacio reservado para el botón flotante
     await expect(getComputedStyle(logo.parentElement!).paddingBottom).toBe('96px')
   },
